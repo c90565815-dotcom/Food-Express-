@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f5f7fb; color: #14213d; }
+a { text-decoration: none; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+       gap: 12px; background: white; padding: 18px 24px; border-bottom: 1px solid #eee; }
+.logo { font-size: 22px; font-weight: 800; color: #ee4b2b; }
+.top nav a { color: #475569; font-weight: 700; margin-left: 18px; }
+.card { background: white; width: 90%; max-width: 660px; margin: 60px auto; padding: 40px;
+        border-radius: 24px; border: 1px solid #e5e7eb; }
+label { display: block; font-weight: 700; margin: 20px 0 8px; }
+input { width: 100%; padding: 18px; font-size: 16px; border: 1px solid #cbd5e1;
+        border-radius: 14px; background: #f9fafc; }
+button { width: 100%; margin-top: 24px; padding: 18px; font-size: 18px; font-weight: 700;
+         background: #c4400a; color: white; border: none; border-radius: 14px; cursor: pointer; }
+.new { display: inline-block; margin-top: 18px; color: #b23a0a; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="logo">🍴 Food Express</div>
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/menu.html">🍔 Menu</a>
+        <a href="/order.html">📦 Track Order</a>
+        <a href="/cart.html">🛒 Cart</a>
+        {% if session.user_id %}
+            <a href="#">👤 Hi, {{ session.name }}</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/signin.html" style="color:#ee4b2b">👤 Sign in</a>
+        {% endif %}
+    </nav>
+</header>
+
+<form class="card" method="post">
+    <h1>{{ "Create account" if signup else "Sign in" }}</h1>
+    <p style="color:red">{{ error }}</p>
+
+    {% if signup %}
+    <label>Name</label>
+    <input name="name" required>
+    {% endif %}
+
+    <label>Mobile number</label>
+    <input name="mobile" type="tel" pattern="[0-9]{10}" title="10 digit number" required>
+
+    <label>Password</label>
+    <input name="password" type="password" minlength="8" required>
+
+    <button>{{ "Create account" if signup else "Sign in" }}</button>
+
+    {% if signup %}
+        <a class="new" href="/signin.html">Already registered? Sign in</a>
+    {% else %}
+        <a class="new" href="/signup">New customer? Create account</a>
+    {% endif %}
+    {% if session.user_id %} | <a class="new" href="/logout">Logout</a>{% endif %}
+</form>
+
+</body>
+</html>

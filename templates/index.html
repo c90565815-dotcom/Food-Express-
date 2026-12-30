@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Express</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c1f2a; }
+a { text-decoration: none; }
+section, header, footer { padding: 40px 7%; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+header b { font-size: 22px; color: #ff6a00; }
+header nav a { color: #475569; font-weight: 700; margin-left: 18px; }
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px;
+        background: linear-gradient(110deg, #f4f1ea 65%, #ffc928 65%); }
+.hero h1 { font-size: 64px; line-height: 1; margin: 0; }
+.hero h1 span { display: block; font-size: 96px; color: #ff6a00; }
+.hero h3 { color: #149448; }
+.btn { display: inline-block; background: #ffc928; color: #1c1f2a; border: none; padding: 16px 30px;
+       border-radius: 6px; font-weight: 800; cursor: pointer; }
+.round { position: relative; width: 360px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+         background: #2b2f3a; display: flex; align-items: center; justify-content: center; font-size: 150px; }
+img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.food { padding: 20px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+.pic { position: relative; height: 180px; border-radius: 10px; overflow: hidden; background: #fff1e6;
+       font-size: 80px; text-align: center; line-height: 180px; }
+.price { display: flex; justify-content: space-between; align-items: center; color: #ff6a00; font-weight: 800; }
+.price a { background: #ffc928; color: #1c1f2a; padding: 8px 14px; border-radius: 50%; }
+.banner { margin: 0 7% 40px; padding: 90px 6%; color: white;
+          background: linear-gradient(90deg, rgba(0,0,0,0.8), rgba(0,0,0,0.2)),
+                      url("/static/pizza.jpg") center/cover, #d35400; }
+.banner h2 { font-size: 56px; margin: 0; }
+.offer { display: flex; flex-wrap: wrap; gap: 16px; background: #f8f4e8; align-items: center; }
+.offer input { flex: 1; min-width: 220px; padding: 16px; border: none; border-radius: 6px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; background: #141824; color: #ccc; }
+footer h3 { color: white; }
+.copy { background: #06a84f; color: white; padding: 18px 7%; }
+</style>
+</head>
+<body>
+<header>
+    <b>🍴 Food Express</b>
+        <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/menu.html">🍔 Menu</a>
+        <a href="/order.html">📦 Track Order</a>
+        <a href="/cart.html">🛒 Cart</a>
+        {% if session.user_id %}
+            <a href="#">👤 Hi, {{ session.name }}</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/signin.html">👤 Sign in</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>AMERICAN <span>BURGER</span></h1>
+        <h3>Fresh, juicy and made to order</h3>
+        <a class="btn" href="/add/2">ORDER NOW</a> &nbsp; <b>₹{{ foods[2][1] }}</b>
+    </div>
+    <div class="round">🍔<img src="/static/burger.jpg" alt="Burger" onerror="this.remove()"></div>
+</section>
+
+<section>
+    <h2>Popular dishes</h2>
+    <div class="grid">
+        {% for id, food in foods.items() %}
+        <div class="food">
+            <div class="pic">{{ pics[id] }}<img src="/static/{{ food[0]|lower }}.jpg" alt="{{ food[0] }}" onerror="this.remove()"></div>
+            <h3>{{ food[0] }}</h3>
+            <div class="price"><span>₹{{ food[1] }}</span><a href="/add/{{ id }}">➜</a></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="banner">
+    <h3>Super</h3>
+    <h2>Delicious Pizza</h2>
+    <p>Feeling hungry? Order your favourite food.</p>
+    <a class="btn" href="/add/1">ORDER PIZZA</a>
+</div>
+
+<section>
+    <form class="offer" onsubmit="alert('Thanks! (demo)'); this.reset(); return false;">
+        <h3>Join For Hot Offers</h3>
+        <input type="email" placeholder="Your email address" required>
+        <button class="btn">SUBSCRIBE</button>
+    </form>
+</section>
+
+<footer>
+    <div><h3>Address</h3><p>Your address here</p></div>
+    <div><h3>Contact</h3><p>Your phone number<br>Your email</p></div>
+    <div><h3>🍴 Food Express</h3><p>Good food, fast delivery</p></div>
+</footer>
+<div class="copy">Copyright 2026 Food Express. College project.</div>
+</body>
+</html>

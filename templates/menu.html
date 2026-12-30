@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f5f7fb; color: #14213d; }
+a { text-decoration: none; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+       gap: 12px; background: white; padding: 18px 24px; border-bottom: 1px solid #eee; }
+.logo { font-size: 22px; font-weight: 800; color: #ee4b2b; }
+.top nav a { color: #475569; font-weight: 700; margin-left: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 20px; }
+.food { background: white; border-radius: 18px; text-align: center; padding: 20px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.pic { font-size: 70px; }
+.add { display: inline-block; background: #ff5722; color: white; padding: 12px 22px;
+       border-radius: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="logo">🍴 Food Express</div>
+    <nav>
+        <    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/menu.html">🍔 Menu</a>
+        <a href="/order.html">📦 Track Order</a>
+        <a href="/cart.html">🛒 Cart</a>
+        <a href="/signin.html" >👤 Sign in</a>
+    </nav>
+    </nav>
+</header>
+
+<div class="grid">
+    {% for id, food in foods.items() if request.args.get('q', '')|lower in food[0]|lower %}
+    <div class="food">
+        <div class="pic">{{ pics[id] }}</div>
+        <h3>{{ food[0] }}</h3>
+        <p><b>₹{{ food[1] }}</b></p>
+        <a class="add" href="/add/{{ id }}">Add to Cart</a>
+    </div>
+    {% else %}
+    <p>No food found.</p>
+    {% endfor %}
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Order</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f5f7fb; color: #14213d; }
+a { text-decoration: none; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+       gap: 12px; background: white; padding: 18px 24px; border-bottom: 1px solid #eee; }
+.logo { font-size: 22px; font-weight: 800; color: #ee4b2b; }
+.top nav a { color: #475569; font-weight: 700; margin-left: 18px; }
+.card { background: white; margin: 45px 21px; padding: 24px; border-radius: 24px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05); min-height: 180px; }
+.card form { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+input { flex: 1; min-width: 220px; padding: 16px; font-size: 17px; border: 1px solid #e2e8f0;
+        border-radius: 14px; background: #f9fafc; }
+button { background: #ff6a2b; color: white; border: none; padding: 14px 22px;
+         border-radius: 14px; font-weight: 700; cursor: pointer; }
+footer { background: linear-gradient(120deg, #1c1210, #4a2114); color: #eadfdb; padding: 40px 24px; }
+footer h2 { margin: 0; color: white; }
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="logo">🍴 Food Express</div>
+    <nav>
+            <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/menu.html">🍔 Menu</a>
+        <a href="/order.html">📦 Track Order</a>
+        <a href="/cart.html">🛒 Cart</a>
+        <a href="/signin.html" >👤 Sign in</a>
+    </nav>
+    </nav>
+</header>
+<main class="card">
+    <h2>🛵 Track Your Order</h2>
+    <p>Filter by order number or view all your orders below.</p>
+    <form method="get" action="/order.html">
+        <input name="number" type="number" min="1" value="{{ number or '' }}" placeholder="Order Number">
+        <button type="submit">Track</button>
+    </form>
+
+    {% if orders %}
+        {% for o in orders %}
+        <div style="border-top:1px solid #eee; padding:14px 0; margin-top:12px;">
+            <b>Order #{{ o["id"] }}</b> — ₹{{ o["total"] }} ({{ o["pay"] }})<br>
+            <small>{{ o["address"] }}</small>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin-top:16px;">No matching orders found.</p>
+    {% endif %}
+</main>
